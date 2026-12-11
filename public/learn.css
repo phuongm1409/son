@@ -1,0 +1,71 @@
+.learn-view{width:min(100%,1250px);align-self:start}
+.learn-view .toolbar{margin-bottom:12px}
+.learn-view h2{font-size:clamp(26px,4vw,48px);margin:12px 0 19px;color:#087741}
+.learn-view .learn-subtitle{margin:0 0 14px}
+.onset-picker{
+ display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.3vw,17px);
+ width:min(100%,1018px);margin:0 auto
+}
+.onset-picker .learn-box{
+ width:100%;min-width:0;min-height:0;aspect-ratio:1;padding:6%;
+ font:700 clamp(11px,3.6vw,41px)/1 Comfortaa,system-ui,sans-serif;
+ background-image:url(pirate/onset-teal.webp)
+}
+.onset-picker .learn-box.alt{background-image:url(pirate/onset-green.webp)}
+#onset-extra{margin:12px 0 0}
+.learn-box{
+  display:inline-grid;place-items:center;min-height:54px;min-width:66px;
+  padding:8px 13px 12px;color:#fff;background:url(pirate/tile-teal.webp) center/100% 100% no-repeat;
+  font:400 clamp(20px,3vw,36px)/1.25 HP001,Comfortaa,sans-serif
+}
+.learn-box:active{scale:.95}
+.learn-box[aria-pressed=true]{filter:drop-shadow(0 4px 0 #95681b99)}
+.learn-box.alt{background-image:url(pirate/tile-green.webp)}
+.learn-box.gold{background-image:url(pirate/tile-filled.webp);color:#603813}
+.learn-box.vowel{background-image:url(pirate/tile-slot.webp);color:#603813}
+.learn-box.no-onset{font:700 13px Comfortaa,system-ui,sans-serif}
+.learn-chart{margin:18px 0 10px}
+.learn-chart-head{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.learn-view .toolbar button{background:var(--paper-art) center/100% 100% no-repeat;padding:11px 18px 14px}
+.learn-chart-head{gap:clamp(4px,1vw,12px);font-size:clamp(11px,1.65vw,16px)}
+.learn-chart-head button{padding:7px 2px;background:none;border:0;box-shadow:none}
+.learn-chart-head button:hover{text-decoration:underline;text-underline-offset:4px}
+.learn-chart-head span[aria-hidden=true]{color:#8c795e;pointer-events:none}
+#learn-current{font-weight:700}
+.learn-chart-head button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.learn-grid{display:grid;gap:5px;margin:0;min-width:0}
+.learn-graph{
+ --arrow-gap:clamp(12px,2vw,29px);
+ position:relative;display:grid;grid-template-columns:clamp(54px,12vw,140px) minmax(0,1fr);
+ align-items:center;gap:clamp(15px,4.7vw,67px);max-width:1150px;margin:0 auto
+}
+.learn-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#27835b;overflow:visible}
+#learn-edges path{stroke:currentColor;stroke-width:1.35;fill:none}
+.learn-root{display:grid;align-items:center;position:relative}
+.learn-root .learn-box{width:100%;min-width:0;min-height:clamp(66px,10vw,130px);font-size:clamp(27px,5.7vw,76px);padding:5px}
+.learn-root .learn-box.no-onset{font-size:clamp(9px,1.5vw,15px)}
+.learn-row{display:grid;grid-template-columns:clamp(38px,7vw,79px) clamp(49px,9vw,98px) minmax(0,1fr);align-items:center;gap:var(--arrow-gap);position:relative}
+.learn-row .learn-box{width:100%;min-width:0;font-size:clamp(15px,2.35vw,31px)}
+.learn-tones{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(1px,.4vw,4px);
+ padding:3px 4px;border:1px solid #81b394;border-radius:9px;background:#f2f9ed
+}
+.learn-tones .learn-box{white-space:nowrap}
+.learn-tones .learn-box.long{font-size:clamp(13px,1.85vw,25px)}
+#learn-feedback{min-height:24px;margin:0 0 12px;color:#374e30}
+@media(max-width:620px){
+  .learn-graph{--arrow-gap:9px;grid-template-columns:clamp(37px,11vw,55px) minmax(0,1fr);gap:10px}
+  .learn-row{grid-template-columns:clamp(30px,9vw,50px) clamp(38px,11vw,64px) minmax(0,1fr)}
+  #learn-edges path{stroke-width:1px}
+  .learn-tones{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  .learn-row .learn-box{min-height:42px;padding:6px 5px 9px}
+  .learn-box{min-width:53px}
+}
+#menu .difficulty.learn{--difficulty-art:url(pirate/easy.webp)}
+#menu .difficulty.practice{--difficulty-art:url(pirate/medium.webp)}
+#menu .difficulty.challenge{--difficulty-art:url(pirate/hard.webp)}
+.difficulty.learn,.difficulty.practice,.difficulty.challenge{
+  background:var(--difficulty-art) center/100% 100% no-repeat;
+  min-height:clamp(46px,7svh,75px);padding:7px 5px 12px;border:0;
+  font-size:clamp(13px,1.7vw,20px)
+}

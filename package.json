@@ -1,0 +1,16 @@
+{
+  "name": "spell-ahoy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:local": "wrangler d1 migrations apply spell-ahoy --local",
+    "migrate:remote": "wrangler d1 migrations apply spell-ahoy --remote",
+    "test": "node --check public/game.js && node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.76.0"
+  }
+}
